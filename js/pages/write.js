@@ -29,7 +29,7 @@
     el.innerHTML = html;
   }
 
-  // escapeHtml() and sanitizeInlineHTML() come from js/main.js.
+  // escapeHtml() comes from js/lib/format.js; sanitizeInlineHTML() comes from js/richtext.js.
 
   function fileToDataURL(file){
     return new Promise((resolve, reject) => {
@@ -323,7 +323,7 @@
      Paragraph blocks carry sanitized inline HTML (bold/italic/links) in
      `html`, not just plain text — that's what lets formatting survive the
      trip through review and out to the published article. The sanitizer
-     (sanitizeInlineHTML, from main.js) only ever allows <strong>/<em>/<a>/
+     (sanitizeInlineHTML, from richtext.js) only ever allows <strong>/<em>/<a>/
      <br>; the server re-sanitizes the same way on approval, since this
      client-side pass alone isn't a real security boundary. */
   function extractBlocks(){
@@ -482,3 +482,4 @@
 
   updateCounts();
   if(isAuthenticated) loadMySubmissions();
+

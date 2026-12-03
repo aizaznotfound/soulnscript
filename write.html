@@ -30,7 +30,7 @@
 
   <div class="composer-hint" id="composer-hint">Write it like you're telling a friend what happened — an editor will polish anything rough before it goes live.</div>
 
-  <textarea id="a-title" class="composer-title" placeholder="Title" rows="1"></textarea>
+  <textarea id="a-title" class="composer-title" placeholder="Title" rows="1" aria-label="Article title"></textarea>
 
   <button type="button" class="composer-details-toggle" id="details-toggle">+ Add a summary, category, topics or photo</button>
 
@@ -38,7 +38,7 @@
     <div class="cd-field">
       <div class="cd-label">💬 Add a short summary</div>
       <div class="cd-hint">One sentence about your story, shown under the title. Totally optional.</div>
-      <textarea id="a-deck" class="writer-deck" rows="1" placeholder="e.g. Students share what convocation day felt like this year"></textarea>
+      <textarea id="a-deck" class="writer-deck" rows="1" placeholder="e.g. Students share what convocation day felt like this year" aria-label="Optional article summary"></textarea>
     </div>
     <div class="cd-field">
       <div class="cd-label">🗂️ Choose a category</div>
@@ -55,7 +55,7 @@
       <div class="cd-label">🏷️ Add a few topic words</div>
       <div class="cd-hint">Optional — helps readers find your story, e.g. Convocation, Sports.</div>
       <div class="tag-input" id="tag-input-wrap">
-        <input type="text" id="tag-entry" placeholder="Type a word, press Enter">
+        <input type="text" id="tag-entry" placeholder="Type a word, press Enter" aria-label="Add a topic tag">
       </div>
     </div>
     <div class="cd-field">
@@ -90,7 +90,7 @@
     <button type="button" id="btn-lang" class="btn-lang-toggle" title="Switch this field to Urdu (right-to-left, Nastaliq font)" aria-pressed="false">اردو</button>
     <span class="writer-counts" id="writer-counts">0 words · 1 min read</span>
   </div>
-  <input type="file" id="inline-photo-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input type="file" id="inline-photo-input" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload an inline photo" hidden>
 
   <div id="submit-status" class="publish-status"></div>
 
@@ -122,3 +122,4 @@
 <script src="js/pages/write.js"></script>
 </body>
 </html>
+

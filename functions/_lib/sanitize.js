@@ -9,7 +9,7 @@
 // brackets — is either dropped or escaped, never passed through as-is.
 //
 // The browser-side twin of this function is sanitizeInlineHTML() in
-// js/main.js, which cleans up formatting as someone types/pastes. This
+// js/richtext.js, which cleans up formatting as someone types/pastes. This
 // server-side copy is what actually matters for security: it's the last
 // line of defense against a submission sent straight to /api/submit
 // without going through the browser at all.
@@ -110,3 +110,4 @@ const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export function isValidSlug(slug) {
   return typeof slug === "string" && slug.length > 0 && slug.length <= 120 && SLUG_RE.test(slug);
 }
+

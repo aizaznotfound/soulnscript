@@ -135,22 +135,22 @@ export function clearCookie() {
 // A browser only sends a cross-site request with our custom header if the
 // site was allowed by CORS (it never is), and SameSite=Strict already keeps
 // the cookie off cross-site requests. We check Origin and Fetch-Metadata too.
-export function csrfProblem(request) {
+export function csrfProblem(request, contentTypes = ["application/json"]) {
   if (request.headers.get("X-Requested-With") !== CSRF_HEADER_VALUE) return "Blocked: missing request header.";
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) return "Blocked: request came from another site.";
   const sfs = request.headers.get("Sec-Fetch-Site");
   if (sfs && sfs !== "same-origin") return "Blocked: request came from another site.";
-  const ct = request.headers.get("Content-Type") || "";
-  if (!ct.toLowerCase().includes("application/json")) return "Blocked: unexpected content type.";
+  const ct = (request.headers.get("Content-Type") || "").split(";", 1)[0].trim().toLowerCase();
+  if (!contentTypes.some((allowed) => ct === allowed.toLowerCase())) return "Blocked: unexpected content type.";
   return "";
 }
 
 // Returns { user, jti, expiresAt, ip } on success, or a ready-made Response.
-export async function requireAdmin(context) {
+export async function requireAdmin(context, contentTypes = ["application/json"]) {
   const { request, env } = context;
   if (!adminConfigured(env)) return jsonResponse({ ok: false, error: NOT_CONFIGURED }, 500);
-  const csrf = csrfProblem(request);
+  const csrf = csrfProblem(request, contentTypes);
   if (csrf) return jsonResponse({ ok: false, error: csrf }, 403);
   const session = await verifyAdminToken(env, getCookie(request, COOKIE_NAME));
   if (!session) {
@@ -233,3 +233,4 @@ export async function listAudit(env, limit = 40) {
 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+

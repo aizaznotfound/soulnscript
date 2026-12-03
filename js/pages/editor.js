@@ -38,7 +38,7 @@ function fillUrdu(type, item){
 // ---- Fields the form models, per type. Anything else in a saved file is carried over on re-publish ----
 const MODELED = {
   post:  ["slug","category","featured","title","deck","author","date","readTime","image","imageCaption","tags","body","body_ur"],
-  video: ["slug","title","deck","author","date","youtubeId","thumbnail","tags"],
+  video: ["slug","title","deck","author","date","youtubeId","videoUrl","thumbnail","tags"],
   photo: ["slug","title","caption","author","date","tags","image"],
   event: ["slug","title","description","date","time","location","link","endDate","status","image"],
   team:  ["slug","name","role","team","order","bio","photo","cardStyle"]
@@ -63,6 +63,11 @@ function afterEdit(type, item){
     document.getElementById("v-tags").value = (item.tags || []).join(", ");
     const isAuto = !item.thumbnail || /img\.youtube\.com\/vi\/[^/]+\/(maxres|hq)default\.jpg$/.test(item.thumbnail);
     document.getElementById("v-thumb").value = isAuto ? "" : item.thumbnail;
+    document.getElementById("v-source").value = item.videoUrl ? "upload" : "youtube";
+    clearVideoFilePreview();
+    document.getElementById("v-video-file").value = "";
+    showCurrentVideo(item.videoUrl || "");
+    setVideoSource(document.getElementById("v-source").value);
   }
 }
 
@@ -91,6 +96,60 @@ async function pickYouTubeThumb(id){
   const hd = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
   return (await imageLoads(hd)) ? hd : `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
 }
+let videoPreviewObjectUrl = "";
+function showCurrentVideo(url){
+  const mount = document.getElementById("v-current-video");
+  mount.replaceChildren();
+  if(!url){ mount.hidden = true; return; }
+  mount.hidden = false;
+  mount.appendChild(document.createTextNode("Current uploaded film is attached."));
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Open it";
+  mount.appendChild(link);
+}
+function setVideoSource(source){
+  const upload = source === "upload";
+  document.getElementById("v-youtube-wrap").hidden = upload;
+  document.getElementById("v-upload-wrap").hidden = !upload;
+  document.getElementById("v-youtube").required = !upload;
+  document.getElementById("v-video-file").required = upload && !(editingOriginal.video && editingOriginal.video.videoUrl);
+  renderVideoPreview();
+}
+function clearVideoFilePreview(){
+  if(videoPreviewObjectUrl){ URL.revokeObjectURL(videoPreviewObjectUrl); videoPreviewObjectUrl = ""; }
+  const mount = document.getElementById("v-video-preview");
+  mount.replaceChildren();
+  mount.hidden = true;
+}
+document.getElementById("v-source").addEventListener("change", (e) => setVideoSource(e.target.value));
+document.getElementById("v-video-file").addEventListener("change", (e) => {
+  clearVideoFilePreview();
+  const file = e.target.files[0];
+  if(!file) return;
+  if(!/\.(mp4|webm)$/i.test(file.name)){
+    showStatus("v-status", "error", "Choose an MP4 or WebM video file.");
+    e.target.value = "";
+    return;
+  }
+  if(file.size > 80 * 1024 * 1024){
+    showStatus("v-status", "error", "Videos must be 80 MB or smaller. Compress the film and try again.");
+    e.target.value = "";
+    return;
+  }
+  videoPreviewObjectUrl = URL.createObjectURL(file);
+  const mount = document.getElementById("v-video-preview");
+  const player = document.createElement("video");
+  player.controls = true;
+  player.preload = "metadata";
+  player.playsInline = true;
+  player.src = videoPreviewObjectUrl;
+  mount.replaceChildren(player);
+  mount.hidden = false;
+  hideStatus("v-status");
+});
 document.getElementById("v-youtube").addEventListener("change", (e) => {
   const id = parseYouTubeId(e.target.value);
   if(id) e.target.value = id;
@@ -118,7 +177,12 @@ const PUBLISH_CFG = {
     if(!val("v-title")) return "Add a video title first.";
     const sp = slugProblem(val("v-slug") || slugify(val("v-title")), "title"); if(sp) return sp;
     if(!val("v-deck")) return "Add a short description.";
-    if(!parseYouTubeId(val("v-youtube"))) return "That doesn’t look like a YouTube link or ID. Paste the full link from the address bar or the Share button.";
+    if(val("v-source") === "upload"){
+      const file = document.getElementById("v-video-file").files[0];
+      if(!file && !(editingOriginal.video && editingOriginal.video.videoUrl)) return "Choose an MP4 or WebM video file to upload.";
+      if(file && !/\.(mp4|webm)$/i.test(file.name)) return "Choose an MP4 or WebM video file.";
+      if(file && file.size > 80 * 1024 * 1024) return "Videos must be 80 MB or smaller. Compress the film and try again.";
+    } else if(!parseYouTubeId(val("v-youtube"))) return "That doesn’t look like a YouTube link or ID. Paste the full link from the address bar or the Share button.";
     return ""; } },
   photo: { status: "ph-status", read: () => readPhotoForm(), check(){
     if(!val("ph-title")) return "Add a title first.";
@@ -136,6 +200,8 @@ const PUBLISH_CFG = {
     if(!val("tm-name")) return "Add the member’s name first.";
     const sp = slugProblem(val("tm-slug") || slugify(val("tm-name")), "name"); if(sp) return sp;
     if(!val("tm-role")) return "Add the member’s role.";
+    if(!val("tm-team")) return "Choose a team or enter a section name.";
+    if(val("tm-team").length > 80) return "Team or section names must be 80 characters or fewer.";
     return ""; } }
 };
 function prepare(type){
@@ -208,6 +274,7 @@ function restoreDraft(type){
     if(/-slug$/.test(id) && v) el.dataset.manual = "true";
   });
   document.getElementById(DRAFT_FORMS[type]).querySelectorAll("input, select, textarea").forEach(el => el.dispatchEvent(new Event("input", { bubbles: true })));
+  if(type === "video") setVideoSource(val("v-source"));
   updatePbCounts(); updateUrCounts(); updateWhere(); renderPreview();
   const blk = document.getElementById(UR_BLOCKS[type]);
   blk.open = UR_FIELDS[type].some(([id]) => val(id)) || (type === "post" && !!(urBody.innerText || "").trim());
@@ -346,7 +413,7 @@ async function approveSubmission(id){
     const res = await fetch(url, {
       ...opts,
       credentials: "same-origin",
-      headers: { ...(opts.headers || {}), "Content-Type": "application/json", "X-Requested-With": "SoulScriptEditor" }
+      headers: { "Content-Type": "application/json", ...(opts.headers || {}), "X-Requested-With": "SoulScriptEditor" }
     });
     if(res.status === 401){
       let code = "";
@@ -492,6 +559,24 @@ async function approveSubmission(id){
     let data;
     try{ data = await res.json(); } catch(e){ data = { ok:false, error:"Unexpected server response." }; }
     return { status: res.status, data };
+  }
+
+  async function uploadVideoFile(file, slug){
+    const res = await adminFetch(`/api/video-upload?slug=${encodeURIComponent(slug)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream", "X-Video-Size": String(file.size) },
+      body: file
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || !data.ok) throw new Error(data.error || "Video upload failed.");
+    return data;
+  }
+
+  async function discardVideoUpload(filename){
+    if(!filename) return;
+    try{
+      await adminFetch("/api/video-upload", { method: "DELETE", body: JSON.stringify({ filename }) });
+    }catch(e){}
   }
 
   /* ============ Editor tabs ============ */
@@ -800,27 +885,51 @@ async function approveSubmission(id){
     const deck = document.getElementById("v-deck").value || "Your video description will appear here.";
     const author = document.getElementById("v-author").value || "Soul & Script Media Team";
     const date = document.getElementById("v-date").value || new Date().toISOString().slice(0,10);
-    const youtubeId = parseYouTubeId(document.getElementById("v-youtube").value) || "dQw4w9WgXcQ";
+    const uploadMode = document.getElementById("v-source").value === "upload";
+    const youtubeId = uploadMode ? "" : (parseYouTubeId(document.getElementById("v-youtube").value) || "dQw4w9WgXcQ");
+    const videoUrl = uploadMode && editingOriginal.video ? (editingOriginal.video.videoUrl || "") : "";
     const customThumb = (document.getElementById("v-thumb").value || "").trim();
-    const thumbnail = customThumb || `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`;
+    const oldUploadedThumbnail = uploadMode && editingOriginal.video && editingOriginal.video.videoUrl
+      ? (editingOriginal.video.thumbnail || "") : "";
+    const thumbnail = customThumb || (youtubeId
+      ? `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`
+      : oldUploadedThumbnail);
     const tags = document.getElementById("v-tags").value.split(",").map(t => t.trim()).filter(Boolean);
-    return { slug, title, deck, author, date, youtubeId, thumbnail, tags, ...readUrdu("video") };
+    return { slug, title, deck, author, date, ...(youtubeId ? { youtubeId } : {}), ...(videoUrl ? { videoUrl } : {}), thumbnail, tags, ...readUrdu("video") };
   }
 
   function renderVideoPreview(){
     const v = readVideoForm();
     document.getElementById("video-preview-mount").innerHTML = videoCardHTML(v);
   }
-  ["v-title","v-slug","v-deck","v-author","v-date","v-youtube"]
+  ["v-title","v-slug","v-deck","v-author","v-date","v-youtube","v-thumb","v-tags"]
     .forEach(id => document.getElementById(id).addEventListener("input", renderVideoPreview));
   renderVideoPreview();
+
+  const EDITOR_TEAM_GROUPS = {
+    founders: "Founders & Co-Founders", editorial: "Editorial Board", media: "Media Team",
+    promotion: "Promotional Team", judges: "Judges", communication: "Communication Team", finance: "Finance Team"
+  };
+  function teamEditorValue(value){
+    const raw = String(value || "founders").trim();
+    const key = raw.toLowerCase();
+    return EDITOR_TEAM_GROUPS[key] || raw;
+  }
+  function normalizeTeamCategory(value){
+    const label = String(value || "").normalize("NFKC").trim().replace(/\s+/g, " ").slice(0, 80);
+    if(!label) return "";
+    const match = Object.entries(EDITOR_TEAM_GROUPS).find(([key, name]) => key === label.toLowerCase() || name.toLowerCase() === label.toLowerCase());
+    return match ? match[0] : label;
+  }
 
   function readTeamForm(){
     const name = document.getElementById("tm-name").value || "New Member";
     const slug = document.getElementById("tm-slug").value || slugify(name) || "new-member";
     const role = document.getElementById("tm-role").value || "";
-    const team = document.getElementById("tm-team").value || "founders";
-    const order = parseInt(document.getElementById("tm-order").value, 10) || 10;
+    const team = normalizeTeamCategory(document.getElementById("tm-team").value);
+    const orderValue = document.getElementById("tm-order").value.trim();
+    const parsedOrder = orderValue ? Number.parseInt(orderValue, 10) : 10;
+    const order = Number.isFinite(parsedOrder) ? parsedOrder : 10;
     const bio = document.getElementById("tm-bio").value || "";
     const uploadFile = document.getElementById("tm-image-file").files[0];
     const photo = uploadFile
@@ -832,10 +941,12 @@ async function approveSubmission(id){
 
   function renderTeamPreview(){
     const m = readTeamForm();
-    document.getElementById("team-preview-mount").innerHTML = `<div class="team-grid" style="grid-template-columns:1fr;">${teamMemberCardHTML(m)}</div>`;
+    const leadershipGroup = ["founders", "editorial"].includes(normalizeTeamCategory(m.team));
+    document.getElementById("team-preview-mount").innerHTML = `<div class="team-grid" style="grid-template-columns:1fr;">${teamMemberCardHTML(m, 0, leadershipGroup)}</div>`;
   }
   ["tm-name","tm-slug","tm-role","tm-team","tm-card-style","tm-order","tm-bio","tm-photo"]
     .forEach(id => document.getElementById(id).addEventListener("input", renderTeamPreview));
+  document.getElementById("tm-team").addEventListener("change", renderTeamPreview);
   document.getElementById("tm-card-style").addEventListener("change", renderTeamPreview);
   document.getElementById("tm-name").addEventListener("input", (e) => {
     if(!document.getElementById("tm-slug").dataset.manual){
@@ -883,6 +994,8 @@ async function approveSubmission(id){
     const v = readVideoForm();
     const warn = document.getElementById("v-warning");
     if(!document.getElementById("v-title").value.trim()){ warn.style.display="block"; warn.textContent = "Please add a video title first."; return; }
+    if(val("v-source") === "upload" && document.getElementById("v-video-file").files[0]){ warn.style.display="block"; warn.textContent = "Download File Instead only saves the video details. Use Publish to Site to upload the video file."; return; }
+    if(val("v-source") === "upload" && !v.videoUrl){ warn.style.display="block"; warn.textContent = "Upload the film with Publish to Site before downloading its details."; return; }
     warn.style.display="none";
     downloadJSON(v, `${v.slug}.json`);
     downloadLog.unshift({ icon: "🎬", title: v.title, detail: `downloaded content/videos/${v.slug}.json` });
@@ -951,6 +1064,7 @@ async function approveSubmission(id){
     const m = readTeamForm();
     const warn = document.getElementById("tm-warning");
     if(!document.getElementById("tm-name").value.trim()){ warn.style.display="block"; warn.textContent = "Please add a name first."; return; }
+    if(!m.team){ warn.style.display="block"; warn.textContent = "Choose a team or enter a section name."; return; }
     warn.style.display="none";
     downloadJSON(m, `${m.slug}.json`);
     downloadLog.unshift({ icon: "👤", title: m.name, detail: `downloaded content/team/${m.slug}.json` });
@@ -1026,20 +1140,37 @@ async function approveSubmission(id){
       return;
     }
     const v = prepare("video"); if(!v) return;
-    if(!document.getElementById("v-thumb").value.trim()) v.thumbnail = await pickYouTubeThumb(v.youtubeId);
+    if(v.youtubeId && !document.getElementById("v-thumb").value.trim()) v.thumbnail = await pickYouTubeThumb(v.youtubeId);
+
+    let confirmOverwrite = false;
+    if(allVideos.some(item => item.slug === v.slug)){
+      confirmOverwrite = confirm(`A video with the slug "${v.slug}" already exists. Publishing will overwrite it. Continue?`);
+      if(!confirmOverwrite) return;
+    }
 
     const btn = document.getElementById("v-publish-btn");
     btn.disabled = true;
-    showStatus("v-status", "working", "Publishing…");
+    const file = document.getElementById("v-video-file").files[0];
+    let uploadedFilename = "";
+    showStatus("v-status", "working", file && val("v-source") === "upload" ? "Preparing video upload…" : "Publishing…");
 
     try{
+      if(file && val("v-source") === "upload"){
+        const sizeLabel = `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+        showStatus("v-status", "working", `Uploading ${sizeLabel} film… keep this page open.`);
+        const stored = await uploadVideoFile(file, v.slug);
+        uploadedFilename = stored.filename;
+        v.videoUrl = stored.videoUrl;
+      }
+
+      showStatus("v-status", "working", "Saving film details…");
       let { status, data } = await callPublishApi({
-        type: "video", data: v
+        type: "video", data: v, confirmOverwrite
       });
 
       if(status === 409 && data.exists){
         const proceed = confirm(`A video with the slug "${v.slug}" already exists. Publishing will overwrite it. Continue?`);
-        if(!proceed){ btn.disabled = false; hideStatus("v-status"); return; }
+        if(!proceed){ await discardVideoUpload(uploadedFilename); btn.disabled = false; hideStatus("v-status"); return; }
         showStatus("v-status", "working", "Overwriting…");
         ({ status, data } = await callPublishApi({
           type: "video", data: v, confirmOverwrite: true
@@ -1047,6 +1178,7 @@ async function approveSubmission(id){
       }
 
       if(!data.ok){
+        await discardVideoUpload(uploadedFilename);
         throw new Error(data.error || "Publish failed.");
       }
 
@@ -1055,6 +1187,11 @@ async function approveSubmission(id){
       refreshDraftList();
       allVideos = allVideos.filter(x => x.slug !== v.slug);
       allVideos.push(v);
+      editingOriginal.video = v;
+      document.getElementById("v-video-file").value = "";
+      clearVideoFilePreview();
+      showCurrentVideo(v.videoUrl || "");
+      setVideoSource(val("v-source"));
       renderManageList();
     } catch(e){
       showStatus("v-status", "error", `⚠ Publish failed: ${e.message}`);
@@ -1251,8 +1388,8 @@ async function approveSubmission(id){
     body.style.display = body.style.display === "none" ? "block" : "none";
   });
 
-  // escapeHtml(), sanitizeInlineHTML(), mimeFromFilename(), and initRichText()
-  // all come from js/main.js.
+  // escapeHtml() and mimeFromFilename() come from js/lib/format.js;
+  // sanitizeInlineHTML() and initRichText() come from js/richtext.js.
 
   function renderManageList(){
     const q = document.getElementById("manage-search").value.trim().toLowerCase();
@@ -1304,9 +1441,9 @@ async function approveSubmission(id){
     document.getElementById("tm-slug").value = m.slug || "";
     document.getElementById("tm-slug").dataset.manual = "true";
     document.getElementById("tm-role").value = m.role || "";
-    document.getElementById("tm-team").value = m.team || "founders";
+    document.getElementById("tm-team").value = teamEditorValue(m.team);
     document.getElementById("tm-card-style").value = m.cardStyle || "auto";
-    document.getElementById("tm-order").value = m.order || 10;
+    document.getElementById("tm-order").value = m.order ?? 10;
     document.getElementById("tm-bio").value = m.bio || "";
     setTeamImageMode("url");
     document.getElementById("tm-photo").value = m.photo || "";
@@ -1654,3 +1791,4 @@ async function loadAudit(){
   }
 }
 document.getElementById("audit-panel").addEventListener("toggle", (e) => { if(e.target.open && session.loggedIn) loadAudit(); });
+

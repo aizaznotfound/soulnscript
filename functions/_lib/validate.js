@@ -66,21 +66,22 @@ export function assertSafeContent(value, path = "data", depth = 0) {
   }
 }
 
-// A URL field (image, photo, thumbnail, link) must be http(s), a mail/tel
-// link (links only) or one of our own /images/... paths. Empty is fine.
-export function safeUrlProblem(value, { allowMail = false } = {}) {
+// A URL field must be http(s), a mail/tel link (links only), an owned image,
+// or an uploaded video served by our media function. Empty is fine.
+export function safeUrlProblem(value, { allowMail = false, allowVideo = false } = {}) {
   if (value == null || value === "") return "";
   if (typeof value !== "string") return "must be text";
   if (/^images\/[A-Za-z0-9._-]+$/.test(value)) return "";
+  if (allowVideo && /^\/media\/videos\/[a-z0-9]+(?:-[a-z0-9]+)*-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(?:mp4|webm)$/i.test(value)) return "";
   if (/^https?:\/\/[^\s<>"']+$/i.test(value)) return "";
   if (allowMail && /^(mailto:|tel:)[^\s<>"']+$/i.test(value)) return "";
   return "must start with https:// (or be an uploaded image)";
 }
-const URL_FIELDS = { image: false, photo: false, thumbnail: false, link: true };
+const URL_FIELDS = { image: false, photo: false, thumbnail: false, videoUrl: false, link: true };
 export function assertSafeUrls(data) {
   for (const [field, allowMail] of Object.entries(URL_FIELDS)) {
     if (field in data) {
-      const p = safeUrlProblem(data[field], { allowMail });
+      const p = safeUrlProblem(data[field], { allowMail, allowVideo: field === "videoUrl" });
       if (p) throw new Error(`The “${field}” link ${p}.`);
     }
   }
@@ -90,3 +91,4 @@ export function requestTooLarge(request, max = MAX_REQUEST_BYTES) {
   const len = parseInt(request.headers.get("Content-Length") || "0", 10);
   return len > max;
 }
+

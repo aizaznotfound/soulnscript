@@ -5,15 +5,14 @@
    This script runs automatically every time Cloudflare Pages
    builds your site (Build command: node build-content.js).
 
-   It reads every article file in content/posts/ and every
-   video file in content/videos/ and combines them into a
-   single js/content.js — which is what the website actually
-   reads from.
+   It reads the JSON files in content/posts/, content/videos/,
+   content/photos/, content/team/, and content/events/, then
+   combines them into js/content.js — the data the website reads.
 
    You should never need to open or edit this file. To
-   publish, use editor.html and upload the one small file it
-   gives you into content/posts/ (or content/videos/) on
-   GitHub. See README.md for the full walkthrough.
+   publish, use editor.html and upload the JSON file it gives
+   you into the matching content folder on GitHub. See README.md
+   for the full walkthrough.
    ========================================================= */
 
 const fs = require("fs");
@@ -88,7 +87,7 @@ const TEAM = ${JSON.stringify(team, null, 2)};
 
 const EVENTS = ${JSON.stringify(events, null, 2)};
 
-// Expose globally for main.js
+// Expose globally for the shared page scripts.
 window.POSTS = POSTS;
 window.VIDEOS = VIDEOS;
 window.PHOTOS = PHOTOS;
@@ -100,3 +99,4 @@ fs.mkdirSync(path.join(__dirname, "js"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "js", "content.js"), output);
 
 console.log(`✅ Built js/content.js — ${posts.length} article(s), ${videos.length} video(s), ${photos.length} photo(s), ${team.length} team member(s), ${events.length} event(s).`);
+

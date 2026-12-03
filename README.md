@@ -55,16 +55,17 @@ Design tokens (colors, fonts, spacing) still live in one place — the `:root` b
 
 ### Content types
 
-Four kinds of content, each its own folder in `content/`, each built by `build-content.js` into `js/content.js`:
+Five kinds of content, each its own folder in `content/`, each built by `build-content.js` into `js/content.js`:
 
 | Folder | Shows up on | Categories? |
 |---|---|---|
 | `content/posts/` | literature.html (`news`, `campus`) or philosophy.html (`academics`, `opinion`), depending on `category` | `news`, `campus`, `academics`, `events`, `opinion` — labeled Prose & Picture Stories / Poetry / Philosophy & Reflections / Session Recaps / Reader Reflections in the UI (see `CATEGORY_LABELS` in `js/lib/format.js`) |
 | `content/videos/` | videos.html (Films & Talks) | — |
 | `content/photos/` | photos.html (Gallery) | — |
-| `content/team/` | team.html, grouped by the `team` field | `founders`, `editorial`, `media`, `promotion`, `judges`, `communication`, `finance`; optional `cardStyle`: `classic`, `portrait`, `editorial`, `spotlight`, or `minimal` |
+| `content/team/` | team.html, grouped by the `team` field | Any section name (up to 80 characters); existing keys like `founders`, `editorial`, `media`, `promotion`, `judges`, `communication`, and `finance` remain supported. Optional `cardStyle`: `classic`, `portrait`, `editorial`, `spotlight`, or `minimal` |
+| `content/events/` | events.html (Active Events) | Event dates and status determine whether an event is shown as active |
 
-All four are published the same way — through `editor.html`'s tabs (Writing / Video / Gallery Piece / Team Member) — either with one-click Publish (writes straight to GitHub) or Download File Instead (manual upload). See the walkthrough below.
+All five are published through the matching tabs in `editor.html` (Writing / Video / Gallery Piece / Team Member / Event) — either with one-click Publish or Download File Instead (manual upload). See the walkthrough below.
 
 ---
 
@@ -74,10 +75,10 @@ This is the part that matters most: **you never touch old pieces again.** Every 
 
 Open **`editor.html`** in your browser (locally, or at `yoursite.pages.dev/editor.html` once deployed). It's a staff-only tool, not linked in the main reader navigation (there's a discreet "Staff: Content Editor" link in the footer).
 
-1. Choose **Article / Opinion / News** or **Video** at the top.
+1. Choose the matching editor tab: Writing, Video, Gallery Piece, Team Member, or Event.
 2. Fill in the form — you'll see a live preview of exactly how it will look on the site as you type.
 3. Click **⬇ Download This Article** (or **This Video**). This saves one small file to your computer, named after your headline, e.g. `research-symposium-2026.json`. Nothing on your live site changes yet.
-4. On **github.com**, open your repository → click into the `content/posts` folder (or `content/videos` for a video) → **Add file → Upload files** → drag in the one file you just downloaded → scroll down and click **Commit changes** directly to the `main` branch.
+4. On **github.com**, open your repository → click into the matching folder under `content/` → **Add file → Upload files** → drag in the file you just downloaded → scroll down and click **Commit changes** directly to the `main` branch.
 5. That's it. Cloudflare Pages notices the new commit and rebuilds automatically, usually within a minute — your article goes live and appears in the right category, in search, and in "Most Read," with no other file touched.
 
 **Editing or removing something already published:** open its file inside `content/posts` (or `content/videos`) on GitHub, click the pencil (✎) icon to edit the text directly in the browser, or the trash icon to delete it, then commit. Cloudflare rebuilds automatically either way.
@@ -86,7 +87,7 @@ Nothing in the Editor tool touches your live site directly — it only generates
 
 ### Why this works without you managing a database
 
-A small script called `build-content.js` runs automatically every time Cloudflare Pages builds your site. It reads every file inside `content/posts/` and `content/videos/`, and combines them into `js/content.js` — the file the website actually displays. You never open or edit `js/content.js` yourself; it's regenerated fresh on every deploy. This does mean you must set the **Build command** correctly in Cloudflare Pages (one-time setup) — see the Deployment section below.
+A small script called `build-content.js` runs automatically every time Cloudflare Pages builds your site. It reads every JSON file in `content/posts/`, `content/videos/`, `content/photos/`, `content/team/`, and `content/events/`, and combines them into `js/content.js` — the file the website actually displays. You never open or edit `js/content.js` yourself; it's regenerated fresh on every deploy. This does mean you must set the **Build command** correctly in Cloudflare Pages (one-time setup) — see the Deployment section below.
 
 ### Editing content by hand (advanced / optional)
 
@@ -153,6 +154,8 @@ Create a new file inside `content/videos/`, e.g. `convocation-2026-highlights.js
 
 `youtubeId` is the part after `watch?v=` in the YouTube URL. Tip: YouTube auto-generates a thumbnail at `https://img.youtube.com/vi/<youtubeId>/maxresdefault.jpg` — you can use that directly instead of hunting for a custom image.
 
+You can also choose **Upload an MP4 or WebM film** in the Video tab of the staff editor. Direct uploads support files up to 80 MB and are stored in Cloudflare R2; the video record itself stays in `content/videos/`. The R2 bucket must be bound to the Pages project as `VIDEO_BUCKET` (setup below). The site serves uploaded films with byte-range support so viewers can seek through them.
+
 ### Adding your own photos
 
 The starter sample uses a free placeholder photo from `picsum.photos` so the design has something to show. To use real photos:
@@ -189,7 +192,7 @@ Under your Pages project → **Settings**:
 If Soul & Script owns a domain, add it under your Pages project → **Custom domains**. Cloudflare issues a free SSL certificate automatically.
 
 **Step 4 — Publishing after launch**
-Every time you upload one new file to `content/posts/` (or `content/videos/`) and commit on GitHub, Cloudflare Pages automatically reruns `build-content.js` and redeploys — that's the entire "CMS" workflow. No server, database, or login system required, and it costs nothing on Cloudflare's free tier.
+Every time you upload a content file into its matching folder under `content/` and commit on GitHub, Cloudflare Pages automatically reruns `build-content.js` and redeploys — that's the manual publishing workflow.
 
 ---
 
@@ -267,12 +270,13 @@ Site-wide search (header icon or the `/` key) lives in `js/search.js`. The heade
 
 ## Editorial Access (`editor.html`)
 
-Covers every kind of posting the site shows: **Writing** (5 categories → Literature / Philosophy / Open Floor / Session Notes), **Video** (Cinema), **Art piece** (Art + The Wall), **Event**, **Team member**, plus review of contributor submissions and edit/delete of existing content.
+Covers every kind of posting the site shows: **Writing** (5 categories → Literature / Philosophy / Open Floor / Session Notes), **Video** (Cinema), **Art piece** (Art + The Wall), **Event**, **Team member** (with built-in or custom team sections), plus review of contributor submissions and edit/delete of existing content.
 
 - Each form has an optional **Urdu version** box (`title_ur`, `deck_ur`, `body_ur`, …). Blank = readers see English.
 - Re-publishing an edited piece keeps any fields the form doesn't model (only the fields it does model can be cleared).
 - Publishing is validated first (headline, English slug, deck, author, body; valid YouTube link; image for art; dates for events).
 - YouTube field accepts a normal link; the thumbnail falls back to standard quality when the video has no HD one.
+- Video publishing accepts either a YouTube link or a direct MP4/WebM upload (up to 80 MB). Uploaded files are streamed to R2 and play in the site's native video player.
 - Drafts autosave in this browser (restore banner after a reload) and clear after a successful publish.
 - Contributor submissions can be re-categorised, dated, re-slugged and featured when approving.
 
@@ -288,13 +292,15 @@ Covers every kind of posting the site shows: **Writing** (5 categories → Liter
 | `SESSION_SECRET` | **Now required for the editor too.** 32+ random characters. |
 | `GH_TOKEN`, `GH_OWNER`, `GH_REPO`, `GH_BRANCH` | As before. Use a fine-grained token limited to this repo's *Contents*. |
 
+**For direct video uploads:** create an R2 bucket in Cloudflare, then open the `soulnscript` Pages project → **Settings → Bindings → Add → R2 bucket**. Set the variable name to `VIDEO_BUCKET`, select the bucket, save, and redeploy. Create the same binding in Preview if you use preview deployments. Until this binding is active, existing pages continue to work and the editor shows a clear setup message when someone tries to upload a film.
+
 **Strongly recommended: a KV binding named `ADMIN_STATE`** (Settings → Functions → KV namespace bindings). Without it, the lockout only lasts as long as one server instance and logout can't revoke a session. If you'd rather not create a new one, the existing `SUBMISSIONS` namespace is used automatically. With KV you also get the **Security log** panel (logins, failed attempts, publishes, deletes, approvals — IPs are partly masked).
 
 **What is protected**
 - 5 wrong passwords from one connection → 15-minute lockout (contributor login: 8 attempts; sign-ups and submissions are rate-limited too). Passwords are compared in constant time.
 - Changing `ADMIN_PASSWORD` (or the username) ends every session at once.
 - Uploaded images are checked by their real bytes (JPG/PNG/GIF/WebP only, ≤ 6 MB); the file extension comes from the bytes, never the filename. SVG/HTML are refused.
-- Content is scanned on the server before it reaches GitHub (no `<script>`, `<iframe>`, `javascript:`, inline `on…=` handlers; image/link URLs must be https or our own `images/…`).
+- Content is scanned on the server before it reaches GitHub (no `<script>`, `<iframe>`, `javascript:`, inline `on…=` handlers; image/link URLs must be https or our own media paths). Uploaded videos are byte-sniffed and stored under generated keys in R2.
 - Contributor submissions are rebuilt from an allow-list when they arrive, and re-checked on approval. Delete only removes images that belong to the deleted item, and slugs are validated.
 - `_headers`: the editor page runs under a strict **Content-Security-Policy** (scripts from this site only, no inline handlers — buttons use `data-action`), can't be framed, isn't indexed, isn't cached. Every page gets `nosniff`, a referrer policy, frame protection and a permissions policy.
 - Articles are cleaned again in the browser when displayed, so stored text can't run code even if it got past the server.
@@ -304,3 +310,4 @@ Covers every kind of posting the site shows: **Writing** (5 categories → Liter
 **Known limits:** no two-factor login (use Cloudflare Access for that); contributor sessions are still kept in the contributor's own browser; the public pages don't yet run under a CSP (the contributor pages use a few inline handlers).
 
 **Login-first page.** Opening `editor.html` shows *only* a login screen. The whole workspace (guide, forms, pending submissions, security log, manage list, staff links) is hidden **and inert** until the server confirms a valid session; when the session ends (idle, expired, or Log out) it hides again. This is a convenience layer — the real lock is server-side (every `/api/publish`, `delete`, `pending`, `review` and `audit` call needs the session cookie), and the editor's own JS/HTML files contain no secrets.
+

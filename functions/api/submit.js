@@ -25,6 +25,9 @@ export async function onRequestPost(context) {
   } catch (e) {
     return json({ ok: false, error: "Bad request body." }, 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ ok: false, error: "Bad request body." }, 400);
+  }
 
   const session = await verifySessionToken(env, body.token);
   if (!session) {
@@ -32,8 +35,11 @@ export async function onRequestPost(context) {
   }
 
   const { title, deck, category, tags, blocks, leadImage } = body || {};
-  if (!title || !title.trim()) {
+  if (typeof title !== "string" || !title.trim()) {
     return json({ ok: false, error: "Please add a headline." }, 400);
+  }
+  if (deck != null && typeof deck !== "string") {
+    return json({ ok: false, error: "The summary must be text." }, 400);
   }
   if (title.trim().length > 200) {
     return json({ ok: false, error: "That headline's a little long — please keep it under 200 characters." }, 400);
@@ -131,3 +137,4 @@ function slugify(str) {
     .replace(/-+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+

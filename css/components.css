@@ -191,6 +191,7 @@
   box-shadow: 0 10px 26px rgba(30,26,46,.14);
 }
 .video-card .thumb img{ width:100%; height:100%; object-fit:cover; opacity:.85; transition: transform var(--med) var(--ease), opacity var(--fast) var(--ease); }
+.video-card .thumb .video-placeholder{ width:100%; height:100%; display:grid; place-items:center; background:linear-gradient(135deg,#24121b,#405766); color:#f2d8ae; font-size:42px; }
 .video-card:hover .thumb img{ transform: scale(1.06); opacity:.95; }
 .video-card .play{
   position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
@@ -584,3 +585,4 @@ footer .masthead-mini{
 .team-card h4{ font-family: var(--display); font-size:1.08rem; font-weight:700; margin: 0 0 3px; color: var(--ink); }
 .team-role{ font-family: var(--utility); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color: var(--maroon); margin-bottom:9px; font-weight:600; }
 .team-bio{ font-family: var(--body); font-size:.85rem; line-height:1.6; color: var(--ink-soft); margin:0; }
+

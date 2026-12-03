@@ -19,7 +19,10 @@ function renderArticleDetail(){
     document.title = title + " — Soul & Script";
     head.dataset.room = "cin";
     head.innerHTML = crumbHTML("cin", ssUi("ui.video")) + `<span class="tag-pill video">${escapeHtml(ssUi("ui.video"))}</span><h1>${escapeHtml(title)}</h1><p class="deck">${escapeHtml(deck)}</p><div class="byline">${escapeHtml(ssField(video, "author"))} · ${formatDate(video.date)}</div>`;
-    body.innerHTML = `<div style="position:relative;padding-top:56.25%;margin-bottom:24px;border-radius:var(--radius-lg);overflow:hidden;"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(video.youtubeId)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p>${escapeHtml(deck)}</p><div class="share-bar-mount"></div>`;
+    const player = video.videoUrl
+      ? `<video controls playsinline preload="metadata"${video.thumbnail ? ` poster="${escapeHtml(video.thumbnail)}"` : ""} style="position:absolute;inset:0;width:100%;height:100%;background:#14090C;"><source src="${escapeHtml(video.videoUrl)}"><a href="${escapeHtml(video.videoUrl)}">Download this film</a></video>`
+      : `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(video.youtubeId)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    body.innerHTML = `<div style="position:relative;padding-top:56.25%;margin-bottom:24px;border-radius:var(--radius-lg);overflow:hidden;">${player}</div><p>${escapeHtml(deck)}</p><div class="share-bar-mount"></div>`;
     wireShareBar(body.querySelector(".share-bar-mount"), title);
     renderPrevNext("video", video);
     return;
@@ -134,3 +137,4 @@ function renderAuthorBox(item, anchor){
   box.innerHTML = `${avatarHTML(name)}<div><small>${escapeHtml(ssUi("article.writtenBy"))}</small><b>${escapeHtml(name)}</b><span>${n} ${escapeHtml(ssUi(n === 1 ? "ui.piece" : "ui.pieces"))}</span></div><a class="more" href="voices.html#${slug}">${escapeHtml(ssUi("article.seeVoice"))}</a>`;
   anchor.parentNode.insertBefore(box, anchor);
 }
+

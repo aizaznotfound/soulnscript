@@ -167,11 +167,11 @@
             <button type="button" data-imgmode="url" data-action="setImageMode" data-arg="url">Paste image URL</button>
           </div>
           <div id="p-image-upload-wrap">
-            <input type="file" id="p-image-file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <input type="file" id="p-image-file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload an article image">
             <div class="image-preview" id="p-image-preview" style="display:none;"><img id="p-image-preview-img" alt="Preview"></div>
           </div>
           <div id="p-image-url-wrap" style="display:none;">
-            <input type="text" id="p-image" placeholder="https://... (leave blank to use a placeholder photo)">
+            <input type="text" id="p-image" placeholder="https://... (leave blank to use a placeholder photo)" aria-label="Article image URL">
           </div>
         </div>
         <div class="form-field">
@@ -264,8 +264,19 @@
           <input type="date" id="v-date">
         </div>
         <div class="form-field">
+          <label for="v-source">Video source</label>
+          <select id="v-source"><option value="youtube">YouTube link</option><option value="upload">Upload an MP4 or WebM film</option></select>
+        </div>
+        <div class="form-field" id="v-youtube-wrap">
           <label for="v-youtube">YouTube link or video ID</label>
           <input type="text" id="v-youtube" required placeholder="Paste the YouTube link, e.g. https://youtu.be/abc123XYZ_0 — or just the ID">
+        </div>
+        <div class="form-field" id="v-upload-wrap" hidden>
+          <label for="v-video-file">Choose a video file</label>
+          <input type="file" id="v-video-file" accept=".mp4,.webm,video/mp4,video/webm">
+          <p class="helper-text">MP4 or WebM, up to 80 MB. For best playback, export MP4 (H.264). Uploads are stored separately from the site code.</p>
+          <div id="v-current-video" class="video-upload-current" hidden></div>
+          <div id="v-video-preview" class="video-upload-preview" hidden></div>
         </div>
         <div class="form-field">
           <label for="v-tags">Tags (comma separated)</label>
@@ -273,9 +284,9 @@
         </div>
         <div class="form-field">
           <label for="v-thumb">Custom thumbnail URL (optional)</label>
-          <input type="text" id="v-thumb" placeholder="Leave blank to use the YouTube thumbnail">
+          <input type="text" id="v-thumb" placeholder="Optional; YouTube thumbnails fill automatically">
         </div>
-        <p class="helper-text">The thumbnail comes from YouTube automatically (HD if the video has one, standard quality otherwise).</p>
+        <p class="helper-text">YouTube videos use their thumbnail automatically. Uploaded films can use a thumbnail URL or the built-in placeholder.</p>
         <details class="ur-block" id="v-ur-block"><summary>🌐 Urdu version <small>(optional — shown when readers switch to اردو)</small></summary>
           <p class="helper-text">Leave a field blank and Urdu readers see the English text for it.</p>
           <div class="form-field"><label for="v-title-ur">Title (Urdu)</label><input type="text" id="v-title-ur" class="ur-input" dir="rtl" lang="ur" placeholder=""></div><div class="form-field"><label for="v-deck-ur">Description (Urdu)</label><textarea id="v-deck-ur" class="ur-input" dir="rtl" lang="ur" style="min-height:76px;" placeholder=""></textarea></div><div class="form-field"><label for="v-author-ur">Credit (Urdu)</label><input type="text" id="v-author-ur" class="ur-input" dir="rtl" lang="ur" placeholder=""></div>
@@ -327,11 +338,11 @@
             <button type="button" data-imgmode="url" data-action="setPhotoImageMode" data-arg="url">Paste image URL</button>
           </div>
           <div id="ph-image-upload-wrap">
-            <input type="file" id="ph-image-file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <input type="file" id="ph-image-file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload an artwork or photo">
             <div class="image-preview" id="ph-image-preview" style="display:none;"><img id="ph-image-preview-img" alt="Preview"></div>
           </div>
           <div id="ph-image-url-wrap" style="display:none;">
-            <input type="text" id="ph-image" placeholder="https://...">
+            <input type="text" id="ph-image" placeholder="https://..." aria-label="Artwork or photo URL">
           </div>
         </div>
         <div class="form-field">
@@ -414,11 +425,11 @@
             <button type="button" data-imgmode="url" data-action="setEventImageMode" data-arg="url">Paste image URL</button>
           </div>
           <div id="ev-image-upload-wrap">
-            <input type="file" id="ev-image-file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <input type="file" id="ev-image-file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload an event poster or photo">
             <div class="image-preview" id="ev-image-preview" style="display:none;"><img id="ev-image-preview-img" alt="Preview"></div>
           </div>
           <div id="ev-image-url-wrap" style="display:none;">
-            <input type="text" id="ev-image" placeholder="https://...">
+            <input type="text" id="ev-image" placeholder="https://..." aria-label="Event poster or photo URL">
           </div>
         </div>
         <p class="helper-text">Events show under <strong>Active Events</strong> automatically while today falls within the start/end dates, then move to <strong>Past Events</strong> on their own — no need to come back and edit anything when one ends. Use the Status dropdown only to override that (e.g. an open-ended call for submissions with no fixed end date).</p>
@@ -459,16 +470,15 @@
           <input type="text" id="tm-role" placeholder="e.g. President, Head of Media Team">
         </div>
         <div class="form-field">
-          <label for="tm-team">Team</label>
-          <select id="tm-team">
-            <option value="founders">Founders &amp; Co-Founders</option>
-            <option value="editorial">Editorial Board</option>
-            <option value="media">Media Team</option>
-            <option value="promotion">Promotional Team</option>
-            <option value="judges">Judges</option>
-            <option value="communication">Communication Team</option>
-            <option value="finance">Finance Team</option>
-          </select>
+          <label for="tm-team">Team / section name</label>
+          <input type="text" id="tm-team" list="tm-team-options" maxlength="80" required value="Founders &amp; Co-Founders" placeholder="e.g. Creative Direction">
+          <datalist id="tm-team-options">
+            <option value="Founders &amp; Co-Founders"></option><option value="Editorial Board"></option><option value="Media Team"></option>
+            <option value="Promotional Team"></option><option value="Judges"></option><option value="Communication Team"></option>
+            <option value="Finance Team"></option><option value="Creative Direction"></option><option value="Community &amp; Outreach"></option>
+            <option value="Events &amp; Operations"></option><option value="Film &amp; Documentary"></option><option value="Guest Contributors"></option>
+          </datalist>
+          <p class="helper-text">Choose a suggestion or type any section name you want. New names create their own group on the Team page.</p>
         </div>
         <div class="form-field">
           <label for="tm-card-style">Profile card style</label>
@@ -497,11 +507,11 @@
             <button type="button" data-imgmode="url" data-action="setTeamImageMode" data-arg="url">Paste image URL</button>
           </div>
           <div id="tm-image-upload-wrap">
-            <input type="file" id="tm-image-file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <input type="file" id="tm-image-file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload a team member profile photo">
             <div class="image-preview" id="tm-image-preview" style="display:none;"><img id="tm-image-preview-img" alt="Preview"></div>
           </div>
           <div id="tm-image-url-wrap" style="display:none;">
-            <input type="text" id="tm-photo" placeholder="https://...">
+            <input type="text" id="tm-photo" placeholder="https://..." aria-label="Team member profile photo URL">
           </div>
         </div>
         <details class="ur-block" id="tm-ur-block"><summary>🌐 Urdu version <small>(optional — shown when readers switch to اردو)</small></summary>
@@ -532,7 +542,7 @@
     </div>
     <div id="manage-panel-body" style="margin-top:16px;">
       <div class="manage-search">
-        <input type="text" id="manage-search" placeholder="Search by title…">
+        <input type="text" id="manage-search" placeholder="Search by title…" aria-label="Search published items">
       </div>
       <div class="manage-list" id="manage-list"></div>
       <div id="manage-status" class="publish-status"></div>
@@ -573,3 +583,4 @@
 <script src="js/pages/editor.js"></script>
 </body>
 </html>
+
