@@ -7,6 +7,7 @@
 import { requireAdmin, jsonResponse as json, audit } from "../_lib/admin.js";
 import { isValidSlug } from "../_lib/sanitize.js";
 import { ghGetFile, ghDeleteFile } from "../_lib/github.js";
+import { videoKeyFromUrl } from "../_lib/video.js";
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -52,8 +53,12 @@ export async function onRequestPost(context) {
     // match this repo-relative pattern.
     let imagesRemoved = 0;
     const imagesFailed = [];
+    let videoKey = "";
     try {
       const rawText = b64ToUtf8(file.content);
+      if (type === "video") {
+        try { videoKey = videoKeyFromUrl(JSON.parse(rawText).videoUrl); } catch (e) {}
+      }
       const localImagePaths = findLocalImagePaths(rawText, slug);
       for (const imgPath of localImagePaths) {
         try {
@@ -73,8 +78,13 @@ export async function onRequestPost(context) {
 
     await ghDeleteFile(env, jsonPath, file.sha, `Delete ${type}: ${slug}`);
 
-    await audit(env, request, "delete", { type, slug, imagesRemoved });
-    return json({ ok: true, imagesRemoved, imagesFailed });
+    let videoRemoved = false;
+    if (videoKey && env.VIDEO_BUCKET) {
+      try { await env.VIDEO_BUCKET.delete(videoKey); videoRemoved = true; } catch (e) {}
+    }
+
+    await audit(env, request, "delete", { type, slug, imagesRemoved, videoRemoved });
+    return json({ ok: true, imagesRemoved, imagesFailed, videoRemoved });
   } catch (e) {
     return json({ ok: false, error: e.message || "Something went wrong while deleting." }, 500);
   }
@@ -101,3 +111,4 @@ function b64ToUtf8(b64) {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
+
