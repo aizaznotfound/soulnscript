@@ -23,6 +23,9 @@ export async function onRequestPost(context) {
   } catch (e) {
     return json({ ok: false, error: "Bad request body." }, 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ ok: false, error: "Bad request body." }, 400);
+  }
 
   const { id, action } = body;
   // Only real submissions — never session, rate-limit or audit keys in a shared KV.
@@ -140,3 +143,4 @@ function estimateReadTime(blocks) {
     .filter(Boolean).length;
   return `${Math.max(1, Math.round(words / 200))} min read`;
 }
+
