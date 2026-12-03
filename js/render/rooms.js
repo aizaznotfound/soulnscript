@@ -83,7 +83,7 @@ function screenHTML(video){
   const title = escapeHtml(ssField(video, "title"));
   return `
   <a class="screen" href="article.html?video=${video.slug}">
-    <img src="${escapeHtml(video.thumbnail)}" alt="">
+    ${video.thumbnail ? `<img src="${escapeHtml(video.thumbnail)}" alt="">` : `<div class="video-placeholder" aria-hidden="true">🎬</div>`}
     <div class="in"><h3>${title}</h3><p>${escapeHtml(ssField(video, "deck"))}</p><span class="btn sm">${escapeHtml(ssUi("ui.play"))}</span></div>
   </a>`;
 }
@@ -152,3 +152,4 @@ const ROOM_ICONS = {
 function roomIconSVG(key){
   return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ROOM_ICONS[key] || ""}</svg>`;
 }
+
