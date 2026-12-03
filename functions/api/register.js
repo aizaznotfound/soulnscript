@@ -22,6 +22,9 @@ export async function onRequestPost(context) {
   } catch (e) {
     return json({ ok: false, error: "Bad request body." }, 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ ok: false, error: "Bad request body." }, 400);
+  }
 
   // Stop bulk sign-ups: at most 8 new accounts per hour per IP.
   const ip = clientIp(request);
@@ -29,10 +32,10 @@ export async function onRequestPost(context) {
     return json({ ok: false, error: "Too many sign-ups from your connection. Please try again later." }, 429);
   }
 
-  const username = (body.username || "").trim();
-  const email = (body.email || "").trim();
-  const whatsapp = (body.whatsapp || "").trim();
-  const password = body.password || "";
+  const username = typeof body.username === "string" ? body.username.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const whatsapp = typeof body.whatsapp === "string" ? body.whatsapp.trim() : "";
+  const password = typeof body.password === "string" ? body.password : "";
 
   if (!isValidUsername(username)) {
     return json({ ok: false, error: "Username must be 3-24 characters: letters, numbers, dots, dashes, underscores." }, 400);
@@ -72,3 +75,4 @@ export async function onRequestPost(context) {
     return json({ ok: false, error: "Couldn't save your account — the storage isn't set up correctly (" + (e.message || "unknown error") + ")." }, 500);
   }
 }
+
