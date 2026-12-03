@@ -18,9 +18,12 @@ export async function onRequestPost(context) {
   } catch (e) {
     return json({ ok: false, error: "Bad request body." }, 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ ok: false, error: "Bad request body." }, 400);
+  }
 
-  const username = (body.username || "").trim();
-  const password = body.password || "";
+  const username = typeof body.username === "string" ? body.username.trim() : "";
+  const password = typeof body.password === "string" ? body.password : "";
   if (!username || !password) {
     return json({ ok: false, error: "Please enter your username and password." }, 400);
   }
@@ -53,3 +56,4 @@ export async function onRequestPost(context) {
   }
   return json({ ok: true, username: record.username, token });
 }
+
