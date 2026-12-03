@@ -18,6 +18,9 @@ export async function onRequestPost(context) {
   } catch (e) {
     return json({ ok: false, error: "Bad request body." }, 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ ok: false, error: "Bad request body." }, 400);
+  }
 
   const session = await verifySessionToken(env, body.token);
   if (!session) {
@@ -44,3 +47,4 @@ export async function onRequestPost(context) {
 
   return json({ ok: true, items });
 }
+
