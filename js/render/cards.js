@@ -65,11 +65,14 @@ function videoCardHTML(video){
   const title = escapeHtml(ssField(video, "title"));
   const deck = escapeHtml(ssField(video, "deck"));
   const author = escapeHtml(ssField(video, "author"));
+  const thumb = video.thumbnail
+    ? `<img src="${escapeHtml(video.thumbnail)}" alt="${title}" loading="lazy">`
+    : `<div class="video-placeholder" aria-hidden="true">🎬</div>`;
   return `
   <article class="card video-card">
     <a href="article.html?video=${video.slug}">
       <div class="thumb">
-        <img src="${escapeHtml(video.thumbnail)}" alt="${title}" loading="lazy">
+        ${thumb}
         <div class="play"><span>${escapeHtml(ssUi("ui.play"))}</span></div>
       </div>
     </a>
@@ -116,3 +119,4 @@ function eventCardHTML(event, active){
     ${cta}
   </article>`;
 }
+
