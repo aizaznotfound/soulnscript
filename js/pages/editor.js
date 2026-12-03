@@ -41,7 +41,7 @@ const MODELED = {
   video: ["slug","title","deck","author","date","youtubeId","thumbnail","tags"],
   photo: ["slug","title","caption","author","date","tags","image"],
   event: ["slug","title","description","date","time","location","link","endDate","status","image"],
-  team:  ["slug","name","role","team","order","bio","photo"]
+  team:  ["slug","name","role","team","order","bio","photo","cardStyle"]
 };
 const editingOriginal = { post: null, video: null, photo: null, event: null, team: null };
 function withExtras(type, data){
@@ -826,15 +826,17 @@ async function approveSubmission(id){
     const photo = uploadFile
       ? (document.getElementById("tm-image-preview-img").src || "")
       : (document.getElementById("tm-photo").value || "");
-    return { slug, name, role, team, order, bio, photo, ...readUrdu("team") };
+    const cardStyle = document.getElementById("tm-card-style").value;
+    return { slug, name, role, team, order, bio, photo, ...(cardStyle !== "auto" ? { cardStyle } : {}), ...readUrdu("team") };
   }
 
   function renderTeamPreview(){
     const m = readTeamForm();
     document.getElementById("team-preview-mount").innerHTML = `<div class="team-grid" style="grid-template-columns:1fr;">${teamMemberCardHTML(m)}</div>`;
   }
-  ["tm-name","tm-slug","tm-role","tm-team","tm-order","tm-bio","tm-photo"]
+  ["tm-name","tm-slug","tm-role","tm-team","tm-card-style","tm-order","tm-bio","tm-photo"]
     .forEach(id => document.getElementById(id).addEventListener("input", renderTeamPreview));
+  document.getElementById("tm-card-style").addEventListener("change", renderTeamPreview);
   document.getElementById("tm-name").addEventListener("input", (e) => {
     if(!document.getElementById("tm-slug").dataset.manual){
       document.getElementById("tm-slug").value = slugify(e.target.value);
@@ -1303,6 +1305,7 @@ async function approveSubmission(id){
     document.getElementById("tm-slug").dataset.manual = "true";
     document.getElementById("tm-role").value = m.role || "";
     document.getElementById("tm-team").value = m.team || "founders";
+    document.getElementById("tm-card-style").value = m.cardStyle || "auto";
     document.getElementById("tm-order").value = m.order || 10;
     document.getElementById("tm-bio").value = m.bio || "";
     setTeamImageMode("url");

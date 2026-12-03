@@ -62,7 +62,7 @@ Four kinds of content, each its own folder in `content/`, each built by `build-c
 | `content/posts/` | literature.html (`news`, `campus`) or philosophy.html (`academics`, `opinion`), depending on `category` | `news`, `campus`, `academics`, `events`, `opinion` — labeled Prose & Picture Stories / Poetry / Philosophy & Reflections / Session Recaps / Reader Reflections in the UI (see `CATEGORY_LABELS` in `js/lib/format.js`) |
 | `content/videos/` | videos.html (Films & Talks) | — |
 | `content/photos/` | photos.html (Gallery) | — |
-| `content/team/` | team.html, grouped by the `team` field | `founders`, `media`, `promotion`, `judges`, `communication`, `finance` |
+| `content/team/` | team.html, grouped by the `team` field | `founders`, `editorial`, `media`, `promotion`, `judges`, `communication`, `finance`; optional `cardStyle`: `classic`, `portrait`, `editorial`, `spotlight`, or `minimal` |
 
 All four are published the same way — through `editor.html`'s tabs (Writing / Video / Gallery Piece / Team Member) — either with one-click Publish (writes straight to GitHub) or Download File Instead (manual upload). See the walkthrough below.
 
