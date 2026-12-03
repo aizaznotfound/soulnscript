@@ -77,6 +77,10 @@
 .image-input-toggle button.active{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
 .image-preview{ margin-top:10px; max-width:220px; border:1px solid var(--rule); }
 .image-preview img{ width:100%; display:block; }
+.video-upload-current{ margin-top:10px; font-family:var(--utility); font-size:13px; color:var(--steel); }
+.video-upload-current a{ margin-left:6px; color:var(--maroon); font-weight:700; text-decoration:underline; }
+.video-upload-preview{ margin-top:12px; max-width:480px; border:1px solid var(--rule); background:#171218; }
+.video-upload-preview video{ display:block; width:100%; max-height:280px; }
 .publish-status{ font-family:var(--utility); font-size:13.5px; padding:11px 14px; margin-top:12px; border-radius:var(--radius-sm); display:none; }
 .publish-status.show{ display:block; }
 .publish-status.working{ background:rgba(90,90,90,.08); color:var(--steel); border:1px solid var(--rule); }
@@ -109,3 +113,4 @@
 .manage-item-actions .delete-btn{ color:var(--maroon); }
 .manage-item-actions .delete-btn:hover{ background:var(--maroon); color:var(--paper); border-color:var(--maroon); }
 .manage-empty{ font-family:var(--body); font-size:.9rem; color:var(--steel); padding:14px 4px; }
+
