@@ -53,16 +53,24 @@ function dedupeBySlug(items, label) {
   return [...seen.values()];
 }
 
+// Same rule the Team page uses: a missing/blank/invalid order sorts last (99).
+function teamOrder(member) {
+  const raw = member.order;
+  if (raw === undefined || raw === null || raw === "") return 99;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : 99;
+}
+
 let posts = loadFolder("content/posts");
 let videos = loadFolder("content/videos");
 let photos = loadFolder("content/photos");
 let team = loadFolder("content/team");
 let events = loadFolder("content/events");
 
-posts = dedupeBySlug(posts, "content/posts").sort((a, b) => new Date(b.date) - new Date(a.date));
+posts = dedupeBySlug(posts, "content/posts").sort((a, b) => (new Date(b.date) - new Date(a.date)) || String(a.slug).localeCompare(String(b.slug)));
 videos = dedupeBySlug(videos, "content/videos").sort((a, b) => new Date(b.date) - new Date(a.date));
 photos = dedupeBySlug(photos, "content/photos").sort((a, b) => new Date(b.date) - new Date(a.date));
-team = dedupeBySlug(team, "content/team").sort((a, b) => (a.order || 0) - (b.order || 0));
+team = dedupeBySlug(team, "content/team").sort((a, b) => teamOrder(a) - teamOrder(b) || String(a.name || "").localeCompare(String(b.name || "")));
 events = dedupeBySlug(events, "content/events").sort((a, b) => new Date(a.date) - new Date(b.date));
 
 const output = `/* =========================================================

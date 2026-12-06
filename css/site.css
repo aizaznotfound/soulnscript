@@ -465,6 +465,7 @@ body.lang-ur .toc a{ padding:9px 16px 9px 0; }
 /* ---------- Team: curated card styles ---------- */
 .team-card--editorial h4{ font-size:24px; }
 .team-card--editorial .team-bio{ font-size:16px; }
+@media (min-width:700px){ .team-card--editorial{ grid-column:span 2; } }
 
 /* ---------- Tap targets + tablet + print ---------- */
 @media (max-width:960px){

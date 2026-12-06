@@ -63,18 +63,28 @@ function renderTeamPage(){
     groups.get(info.key).push(member);
   });
 
+  // "Display Order" (lower shows first) controls everything:
+  //  - members inside a section are sorted by their own order, then by name;
+  //  - sections are sorted by the lowest order found among their members, so
+  //    giving a section's people a low number moves the whole section up.
+  // Ties fall back to the built-in section order, then alphabetical.
   const orderOf = (member) => {
-    const value = Number(member.order);
-    return member.order !== "" && Number.isFinite(value) ? value : 99;
+    const raw = member.order;
+    if(raw === undefined || raw === null || raw === "") return 99;
+    const value = Number(raw);
+    return Number.isFinite(value) ? value : 99;
   };
-  groups.forEach(group => group.sort((a,b) => orderOf(a) - orderOf(b)));
+  const byName = (a, b) => String(ssField(a, "name")).localeCompare(String(ssField(b, "name")), undefined, { sensitivity: "base" });
+  groups.forEach(group => group.sort((a,b) => orderOf(a) - orderOf(b) || byName(a, b)));
 
-  const knownKeys = TEAM_ORDER.filter(key => groups.has(key));
-  const customKeys = [...infoByKey.values()]
-    .filter(info => info.custom)
-    .sort((a,b) => a.value.localeCompare(b.value, undefined, { sensitivity: "base" }))
-    .map(info => info.key);
-  const keys = [...knownKeys, ...customKeys];
+  const groupRank = (key) => Math.min(...groups.get(key).map(orderOf));
+  const knownIndex = (key) => { const i = TEAM_ORDER.indexOf(key); return i === -1 ? TEAM_ORDER.length : i; };
+  const keys = [...groups.keys()].sort((a, b) => {
+    const infoA = infoByKey.get(a), infoB = infoByKey.get(b);
+    return groupRank(a) - groupRank(b)
+      || knownIndex(a) - knownIndex(b)
+      || infoA.value.localeCompare(infoB.value, undefined, { sensitivity: "base" });
+  });
   const index = `<nav class="team-index" aria-label="Team sections"><span class="team-index-label">Explore the teams</span>${keys.map(key => {
     const info = infoByKey.get(key);
     return `<a href="#${teamGroupId(info)}">${escapeHtml(teamGroupLabel(info))}<span>${groups.get(key).length}</span></a>`;

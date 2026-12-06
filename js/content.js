@@ -12,6 +12,62 @@
 
 const POSTS = [
   {
+    "slug": "what-a-man-really-is-is-what-he-does-when-the-storm-comes",
+    "category": "academics",
+    "featured": true,
+    "title": "What a man really is, is what he does when the storm comes. ",
+    "deck": "The intentions behind our good deeds and why they matter more than we think they do",
+    "author": "Muhammad Azan Zaheen",
+    "date": "2026-12-06",
+    "readTime": "5 min read",
+    "image": "https://substackcdn.com/image/fetch/$s_!zbZk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0d2ccd8c-9335-4b68-81ca-af869e790882_1200x960.jpeg",
+    "imageCaption": "",
+    "tags": [
+      "The Phenomenal Existence"
+    ],
+    "body": [
+      "\n\nIn times of hardship, whatever remains in one's heart comes out. One calls for whatever one is feeding to one's subconscious. And the amazing, yet scariest, thing about it is that it cannot be faked. People may claim to be anything, follow any religion, and appear modest, decent, and good, but what really matters is whether one has firm belief in these things in one's heart. One may fake all these things on the outside, but one cannot fake them on the inside. Whatever one is hiding on the inside comes out in times of hardship.",
+      "And I think somewhere in our lives, everything is about what we really are. Every painting shapes our perspective, every movie has a fight between good and bad, and every book is about love and hate (somehow). All of these things are constantly telling us to choose. To choose the things that we not only want to make part of our appearance but also keep in our hearts. And to choose not to fake the things that we eventually get rid of when we realize, long after, that they are not bringing us any peace.",
+      "But the choice is ours, and the choice is a hard one.",
+      "The Quran says that deeds/actions are judged by intentions. You can claim to free a hundred slaves, feed a thousand poor people, build a hundred mosques, be as good a person as you possibly can, perform a hundred pilgrimages, and claim to love everyone despite personal grudges and inconveniences, but none of it matters if these deeds hold no value in your heart and the desire to do them was somewhat external.",
+      "Because actions do not matter; what matters are the intentions behind them. All these examples that are stated are obviously considered good deeds, but if you want to appear as what you really are not, then you might even get the reward for those great deeds. But it still does not matter because none of it will stay in your heart forever. And when you come across a hard time in your life, you will call out for what is in your heart, not what you did all your life just to appear as something you are not.&nbsp;",
+      "\"It doesn't matter who we are underneath, but what we do that defines us. \"",
+      "I mentioned this line particularly from the movie Batman. And the reason I mentioned this was to better explain the ideas I am going to write about next because many people (including myself) are very much influenced by cinema (the good part of cinema) and will better understand through this.",
+      "So the main idea behind this line is that the writer is trying to say that you may have firm faith and belief about certain things in your heart, and you may actually be a good person based on those beliefs that lie in your heart, but none of that matters if you do not put any of those beliefs into action.",
+      "So, in much shorter words, actions without good intentions are a waste, and no matter how good the intentions are, if there is no action based on them, those intentions hold no value.",
+      "Some might even argue and say that if you keep doing good deeds, eventually you will do them not for some external source but because of the good intentions in your heart, or that good intentions will eventually come out even if they are not there initially. And they are not wrong. But only a few of us are wise enough to understand the slightest difference between these two ways and how drastically they shape our lives.",
+      "It comes down to the question of peace and chaos. Everything, absolutely everything in our lives revolves around this ideology. Is what I am doing really something I want to do, or am I inspired by some external source? Do I really not care, or do I just say that I don't? Do I really want to help that poor guy, or am I helping him just so he and others will say that I am a good person?",
+      "I think that at this point, you would have understood my point about why it matters to follow what truly is in your heart and do things with the good intentions in which you have firm belief, so that when the time comes when you are tested, you will not shatter. It will not be a time of death, war, or extinction. It will be a time of guilt, confrontation, and acceptance.",
+      "At the end, do good for whatever reason you want to do it. As long as you do not lose your way, as long as you know why you are doing it, and if you are capable of asking yourself that question, then you don't even need to answer it because you are already on the right path.",
+      "So next time you donate some money to a beggar, make sure to ask yourself: \"Am I doing this so that it will help this person in some way and purely for the sake of goodness, or am I doing it for some reward, so that God will save me from the fire and send me to heaven, or so that people will look at me and praise me in some way (all of which are superficial and selfish aspects)?\"\n\n"
+    ]
+  },
+  {
+    "slug": "a-hate-letter",
+    "category": "academics",
+    "featured": true,
+    "title": "A Hate Letter",
+    "deck": "On Love, Hate and Regret.",
+    "author": "Muhammad Azan Zaheen",
+    "date": "2026-10-28",
+    "readTime": "2 min read",
+    "image": "",
+    "imageCaption": "",
+    "tags": [
+      "Letter",
+      "Philosophy",
+      "Romance",
+      "Abstract"
+    ],
+    "body": [
+      "\nAs I am writing this, I have finally accepted my fate as it is and also the fact that I have no role in it. I believe we are God, we are angel and we are human and whatever we do is is written by us and we are watching things as we do them but at the same time we are unable to change anything because we are also just the audience. But after all this, I am still certain that if there were any love in my heart for you it was not written before, it was not predicted, it was not predestined or predetermined, I love you because..... I dont have any reason. I just do but l am pretty much aware that if I do, it is not written by God but I chose to Love you, despite all the things that force me not to love you and I still do; But finally, I have also come to the conclusion, the things we do without the will of God are not destined to be accomplished, Love is a sort of rebellion that is why its destiny is never fulfilled to reach the point where it should because God does not let it happen as He does not command it.",
+      "But as I rebelled in your love, it did not push me away from God but it brought me closer to him. I understood that those who rebel in love cannot be wrong, they can never be wrong no matter how much worse they go in their rebellion, because their hearts are pure and full of love, their thoughts are mystic. So I am going on a way, a path that will take me to God and I am aware that on this path, I will come across you for how can we reach God if we dismiss His creatures. I also now understand that any act of Love that I had showed towards you or i am showing is my will but the ones that were not filled with love, when I pushed you away, when pretended to be pragmatic and avoided extra imaginary instances, that was not me. That was just a foolish sinner not knowing what he was doing, covered with the cloak of satan, impure, unloved and unlovable, empty of the ability to love, and I consider that I must have sinned alot or did something unimaginable that God sent satan to make me do things with my own hands for which I now suffer on my own and if I seek vengeance I will also end up punishing myself even more. It is a state of such punishment where I am the sinner, I am the judge, the prosecutor and I am the executioner.",
+      "With a heart full of regrets at your feet,",
+      "Yours Unlovable,",
+      "You/me (Same thing).\n\n"
+    ]
+  },
+  {
     "slug": "from-1947-to-tomorrow-the-pakistan-we-dream-of",
     "category": "news",
     "featured": true,
@@ -210,10 +266,10 @@ const POSTS = [
     "featured": true,
     "title": "No Language Barrier: Our First Session",
     "deck": "Soul & Script opened with a simple challenge — cross your boundaries. Here's how our first session, held in Lecture Theatre 3, went.",
-    "author": "Soul & Script Media Team",
+    "author": "Soul & Script",
     "date": "2026-05-18",
     "readTime": "2 min read",
-    "image": "",
+    "image": "https://www.instagram.com/p/DYe60h5DXHh/?img_index=7",
     "imageCaption": "",
     "tags": [
       "Open Mic",
@@ -221,7 +277,7 @@ const POSTS = [
       "Community"
     ],
     "body": [
-      "On 18th May, at 1:30 PM in Lecture Theatre 3, Soul & Script held its first-ever session: No Language Barrier. Cross your boundaries.",
+      "On 18th May, at 1:30 PM in Lecture Theatre 3, Soul &amp; Script held its first-ever session: No Language Barrier. Cross your boundaries.",
       "The idea was simple — creativity doesn't need a single shared language to be understood. Readers, writers, thinkers, painters, and artists came together to share pieces in whatever language and form felt most honest to them, and the room met every one of them the same way.",
       "It set the tone for everything since. This is a space for every art, every voice, and every boundary worth crossing — and it's just getting started. If you weren't there, the next session is coming — check the Events page, or join our WhatsApp group to hear first."
     ]
@@ -268,18 +324,39 @@ const TEAM = [
     "name": "Muhammad Azan Zaheen",
     "role": "President & Founder",
     "team": "founders",
-    "order": 1,
-    "bio": "He thinks therefore he is, says the editor of S&S",
+    "order": 0,
+    "bio": "We cannot know the truth of our existence unless we evolve beyond the capability of loving those who hate us and even those we should hate.",
     "photo": "images/azan-zaheen.png"
   },
   {
-    "slug": "muhammad-aizaz-ahmad",
-    "name": "Muhammad Aizaz Ahmad",
-    "role": "Editor, and Technical Lead",
-    "team": "editorial",
+    "slug": "asia-hafeez",
+    "name": "Asia Hafeez",
+    "role": "Vice President",
+    "team": "Principal Team",
     "order": 2,
-    "bio": "Thinks a lot before thinking the obvious",
-    "photo": "images/muhammad-aizaz-ahmad.jpg"
+    "bio": "",
+    "photo": "images/asia-hafeez.png",
+    "cardStyle": "portrait"
+  },
+  {
+    "slug": "fazeel-talib",
+    "name": "Fazeel Talib",
+    "role": "Mentor & Publisher",
+    "team": "Principal Team",
+    "order": 2,
+    "bio": "",
+    "photo": "images/fazeel-talib.png",
+    "cardStyle": "portrait"
+  },
+  {
+    "slug": "hamdan",
+    "name": "Hamdan Khan",
+    "role": "Mentor",
+    "team": "Principal Team",
+    "order": 2,
+    "bio": "",
+    "photo": "images/hamdan.png",
+    "cardStyle": "portrait"
   },
   {
     "slug": "anis-ahmad",
@@ -298,6 +375,16 @@ const TEAM = [
     "order": 3,
     "bio": "1st Year SMC",
     "photo": "images/fatima-sami.png"
+  },
+  {
+    "slug": "muhammad-aizaz-ahmad",
+    "name": "Muhammad Aizaz Ahmad",
+    "role": "Editor, and Technical Lead",
+    "team": "editorial",
+    "order": 3,
+    "bio": "Thinks a lot before thinking the obvious",
+    "photo": "images/muhammad-aizaz-ahmad.jpg",
+    "cardStyle": "editorial"
   },
   {
     "slug": "muhammad-anas",
@@ -334,12 +421,188 @@ const TEAM = [
     "order": 3,
     "bio": "1st Year SMC -Passion: Fashion Designing",
     "photo": "images/sana-gul.png"
+  },
+  {
+    "slug": "abdul-musawir",
+    "name": "Abdul Musawir",
+    "role": "Member",
+    "team": "communication",
+    "order": 10,
+    "bio": "Passion: Sketching",
+    "photo": "images/abdul-musawir.png",
+    "cardStyle": "portrait"
+  },
+  {
+    "slug": "bushra-khan",
+    "name": "Bushra Khan",
+    "role": "Organiser",
+    "team": "Organising Team",
+    "order": 10,
+    "bio": "",
+    "photo": "images/bushra-khan.png"
+  },
+  {
+    "slug": "eman-fatima",
+    "name": "Eman Fatima",
+    "role": "Member",
+    "team": "communication",
+    "order": 10,
+    "bio": "",
+    "photo": "images/eman-fatima.png"
+  },
+  {
+    "slug": "haleema-sadia",
+    "name": "Haleema Sadia",
+    "role": "Organiser",
+    "team": "Organising Team",
+    "order": 10,
+    "bio": "",
+    "photo": "images/haleema-sadia.png"
+  },
+  {
+    "slug": "hamza-tanoli",
+    "name": "Hamza Tanoli",
+    "role": "Promotion Lead",
+    "team": "promotion",
+    "order": 10,
+    "bio": "",
+    "photo": "images/hamza-tanoli.png"
+  },
+  {
+    "slug": "hira-humayun",
+    "name": "Hira Humayun",
+    "role": "Member",
+    "team": "communication",
+    "order": 10,
+    "bio": "Day Dreamer",
+    "photo": "images/hira-humayun.png",
+    "cardStyle": "portrait"
+  },
+  {
+    "slug": "laraib-imdad",
+    "name": "Laraib Imdad",
+    "role": "Member",
+    "team": "communication",
+    "order": 10,
+    "bio": "",
+    "photo": "images/laraib-imdad.png"
+  },
+  {
+    "slug": "maria-zaheer",
+    "name": "Maria Zaheer",
+    "role": "Organiser",
+    "team": "Organising Team",
+    "order": 10,
+    "bio": "",
+    "photo": "images/maria-zaheer.png"
+  },
+  {
+    "slug": "maryam-yahya2",
+    "name": "Maryam Yahya",
+    "role": "Graphics Lead",
+    "team": "media",
+    "order": 10,
+    "bio": "",
+    "photo": "images/maryam-yahya2.png"
+  },
+  {
+    "slug": "maryam",
+    "name": "Maryam Yahya",
+    "role": "Promotion Lead",
+    "team": "promotion",
+    "order": 10,
+    "bio": "Loves Photography",
+    "photo": "images/maryam.png"
+  },
+  {
+    "slug": "muhammad-tahir",
+    "name": "Muhammad Tahir",
+    "role": "Promotion Lead",
+    "team": "promotion",
+    "order": 10,
+    "bio": "",
+    "photo": "images/muhammad-tahir.png"
+  },
+  {
+    "slug": "musaddiq-islam",
+    "name": "Musaddiq Islam",
+    "role": "Graphics Lead",
+    "team": "media",
+    "order": 10,
+    "bio": "",
+    "photo": "images/musaddiq-islam.png"
+  },
+  {
+    "slug": "muskan-fayaz",
+    "name": "Muskan Fayaz",
+    "role": "Promotion Lead",
+    "team": "promotion",
+    "order": 10,
+    "bio": "",
+    "photo": "images/muskan-fayaz.png"
+  },
+  {
+    "slug": "namra",
+    "name": "Namra Ahmad",
+    "role": "Organiser",
+    "team": "Organising Team",
+    "order": 10,
+    "bio": "Loves Photography",
+    "photo": "images/namra.png"
+  },
+  {
+    "slug": "saqlain-shah",
+    "name": "Saqlain Shah",
+    "role": "Organiser",
+    "team": "Organising Team",
+    "order": 10,
+    "bio": "",
+    "photo": "images/saqlain-shah.png"
+  },
+  {
+    "slug": "yasir-ali",
+    "name": "Yasir Ali",
+    "role": "Organiser",
+    "team": "Organising Team",
+    "order": 10,
+    "bio": "",
+    "photo": "images/yasir-ali.png"
+  },
+  {
+    "slug": "yasir-ali2",
+    "name": "Yasir Ali",
+    "role": "Organiser",
+    "team": "Organising Team",
+    "order": 10,
+    "bio": "",
+    "photo": "images/yasir-ali2.png"
+  },
+  {
+    "slug": "yusra-panezai",
+    "name": "Yusra Panezai",
+    "role": "Organiser",
+    "team": "Organising Team",
+    "order": 10,
+    "bio": "",
+    "photo": "images/yusra-panezai.png"
   }
 ];
 
-const EVENTS = [];
+const EVENTS = [
+  {
+    "slug": "pakistan-unscripted",
+    "title": "Pakistan Unscripted ",
+    "description": "A creative exhibition exploring Pakistan beyond the familiar — through poetry, prose, visual art, music, film, performance, and the many ways a country can be remembered, questioned, imagined, and reimagined.",
+    "date": "2026-08-15",
+    "time": "",
+    "location": "",
+    "link": "",
+    "endDate": "2026-08-24",
+    "image": "images/pakistan-unscripted.png"
+  }
+];
 
-// Expose globally for main.js
+// Expose globally for the shared page scripts.
 window.POSTS = POSTS;
 window.VIDEOS = VIDEOS;
 window.PHOTOS = PHOTOS;

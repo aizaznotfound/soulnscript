@@ -99,6 +99,11 @@ function photoCardHTML(photo){
 // when/where, a short description, and an optional RSVP/details link.
 // `active` controls the pill style; the caller (events.js) decides which
 // bucket an event falls into via isEventActive().
+// Only allow normal web links (or site-relative paths) in href attributes.
+function safeLinkUrl(url){
+  const value = String(url || "").trim();
+  return /^(https?:\/\/|mailto:|\/|[A-Za-z0-9_.-]+\.html)/i.test(value) ? value : "#";
+}
 function eventCardHTML(event, active){
   const title = escapeHtml(ssField(event, "title"));
   const description = escapeHtml(ssField(event, "description"));
@@ -107,7 +112,7 @@ function eventCardHTML(event, active){
   const whereLine = [when, location].filter(Boolean).join(" — ");
   const thumb = event.image ? `<div class="thumb"><img src="${escapeHtml(event.image)}" alt="${title}" loading="lazy"></div>` : "";
   const cta = event.link
-    ? `<a class="event-cta" href="${event.link}" target="_blank" rel="noopener">${escapeHtml(active ? ssUi("ui.rsvp") : ssUi("ui.learnMore"))} →</a>`
+    ? `<a class="event-cta" href="${escapeHtml(safeLinkUrl(event.link))}" target="_blank" rel="noopener">${escapeHtml(active ? ssUi("ui.rsvp") : ssUi("ui.learnMore"))} →</a>`
     : "";
   return `
   <article class="card event-card${event.image ? "" : " no-image"}${active ? " is-active" : " is-past"}">
